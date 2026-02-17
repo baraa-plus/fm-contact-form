@@ -1,0 +1,227 @@
+/* start general reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+body {
+  font-family: 'Karla', 'sans-serif';
+  background-color: var(--green-200);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  position: relative;
+}
+
+/* end general reset */
+
+/* start global variables */
+:root {
+  --green-200: hsl(148, 38%, 91%);
+  --green-600: hsl(169, 82%, 27%);
+  --red: hsl(0, 66%, 54%);
+  --white: hsl(0, 0%, 100%);
+  --grey-500: hsl(186, 15%, 59%);
+  --grey-900: hsl(187, 24%, 22%);
+}
+
+/* end global variables */
+
+/* start contact */
+.contact {
+  background-color: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: .5rem;
+  margin-inline: auto;
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  @media (width > 650px) {
+    padding: 2rem;
+    min-width: 900px;
+  }
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+
+  @media (width > 650px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+fieldset {
+  border: none;
+  display: grid;
+  grid-template-columns: inherit;
+  gap: 1rem;
+
+  @media (width > 650px) {
+    
+  }
+}
+
+.form-group {
+  display: grid;
+  gap: .5rem;
+  grid-auto-rows: min-content;
+}
+
+label,
+legend {
+  color: var(--grey-900);
+}
+
+legend {
+  margin-bottom: 1rem;
+}
+
+input,
+textarea {
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+  border: 1px solid var(--grey-500);
+  color: var(--grey-900);
+}
+
+/* input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--red);
+} */
+
+input:focus,
+textarea:focus {
+  border: 1px solid var(--green-600);
+  outline: none;
+}
+
+.form-group:not(:has([type='radio'])) label::after,
+fieldset legend::after {
+  content: '*';
+  margin-left: 1ch;
+}
+
+.form-group:has([type='radio']) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--grey-500);
+  border-radius: .5rem;
+  position: relative;
+}
+
+.form-group:has([type='radio']) label::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.form-group:has([type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  .error-message {
+    flex-basis: 100%;
+  }
+  label {
+    flex-basis: 90%;
+  }
+}
+
+.form-group:has([type='radio']:checked) {
+  background-color: var(--green-200);
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  width: 1rem;
+  accent-color: var(--green-600);
+}
+
+textarea {
+  box-sizing: content-box;
+  height: 12lh;
+  resize: none;
+
+  @media (width > 650px) {
+    height: 3lh;
+  }
+}
+
+.btn-submit {
+  padding: .7rem 1rem;
+  border-radius: .5rem;
+  border: none;
+  background-color: var(--green-600);
+  color: var(--white);
+  cursor: pointer;
+
+  &:hover {
+    background-color: hsl(169, 82%, 15%);
+  }
+
+  @media (width > 650px) {
+    padding: 1rem;
+  }
+}
+
+/* end contact */
+
+/* start generic classes */
+.span-all {
+  grid-column: 1/-1;
+}
+
+.error-message {
+  color: var(--red);
+}
+
+.error-message:empty {
+  display: none;
+}
+
+.success-message {
+  background-color: hsl(169, 82%, 15%);
+  padding: 1.5rem 1rem;
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: .5rem;
+  display: grid;
+  gap: .5rem;
+  .title {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    h4 {
+      color: var(--white);
+    }
+    img {
+      width: 1rem;
+    }
+  }
+  p {
+    color: var(--grey-500);
+    font-size: .9rem;
+  }
+  &.active {
+    display: none;
+  }
+}
+/* end generic classes */

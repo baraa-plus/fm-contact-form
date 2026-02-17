@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <title>Frontend Mentor | Contact form</title>
+
+</head>
+
+<body>
+  <main class="contact">
+    <h1>
+      Contact Us
+    </h1>
+    <form novalidate>
+      <div class="form-group">
+        <label for="first-name">First Name</label>
+        <input type="text" name="first_name" id="first-name" required>
+        <span class="error-message"></span>
+      </div>
+      <div class="form-group">
+        <label for="last-name">Last Name</label>
+        <input type="text" name="last_name" id="last-name" required>
+        <span class="error-message"></span>
+      </div>
+      <div class="form-group span-all">
+        <label for="email">Email Address</label>
+        <input type="text" data-error="Please enter a valid email address" name="email" id="email" required>
+        <span class="error-message"></span>
+      </div>
+      <fieldset class="span-all">
+        <legend>Query Type</legend>
+        <div class="form-group">
+          <input type="radio" data-error="Please enter a query type" name="query" id="general-enquiry" required>
+          <label for="general-enquiry">General Enquiry</label>
+        </div>
+        <div class="form-group">
+          <input type="radio" name="query" id="support-request" required>
+          <label for="support-request">Support Request</label>
+        </div>
+        <span class="error-message"></span>
+      </fieldset>
+      <div class="form-group span-all">
+        <label for="message">Message</label>
+        <textarea name="message" id="message" required></textarea>
+        <span class="error-message"></span>
+      </div>
+      <div class="form-group span-all">
+        <input type="checkbox" data-error="To submit this form, please consent to be contacted" name="consent"
+          id="consent" required>
+        <label for="consent">
+          I consent to being contacted by the team.
+          <!-- To submit this form, please consent to being contacted -->
+        </label>
+        <span class="error-message"></span>
+      </div>
+      <button class="btn-submit span-all">Submit</button>
+    </form>
+    <div class="success-message active">
+      <div class="title">
+        <img src="assets/images/icon-success-check.svg" alt="success">
+        <h4>
+          Message Sent!
+        </h4>
+      </div>
+      <p>
+        Thanks for completing the form. We'll be in touch soon! --
+      </p>
+    </div>
+  </main>
+
+
+
+
+  <!-- Please enter a valid email address
+
+
+  Please select a query type
+
+  This field is required
+
+
+
+
+  Message Sent!
+  Thanks for completing the form. We'll be in touch soon! -->
+  <script src="main.js"></script>
+</body>
+
+</html>
